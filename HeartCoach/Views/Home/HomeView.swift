@@ -22,6 +22,10 @@ struct HomeView: View {
     @AppStorage("preferredVoiceId") private var preferredVoiceId = ""
     @AppStorage("easyCues") private var easyCues = false
 
+    /// Returns to the launch chooser (MAIN PROGRAM / DEMO). Set only when the app was
+    /// entered via the landing screen; nil hides the back control.
+    var onBackToLanding: (() -> Void)? = nil
+
     private let durationMin = 37
 
     var body: some View {
@@ -112,6 +116,16 @@ struct HomeView: View {
 
     private var scoreboard: some View {
         HStack(spacing: 0) {
+            if let onBackToLanding {
+                Button(action: onBackToLanding) {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(WT.textSecondary)
+                        .frame(width: 32, height: 36)
+                }
+                .padding(.trailing, 4)
+                .accessibilityIdentifier("home-back-to-landing")
+            }
             Text(stageName)
                 .font(WT.cond(17, .heavy)).tracking(0.85).foregroundStyle(.white)
                 .padding(.horizontal, 12).frame(height: 36).background(WT.red)

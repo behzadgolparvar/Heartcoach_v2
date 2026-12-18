@@ -2,8 +2,32 @@ import SwiftUI
 
 struct RootView: View {
     @Environment(AuthViewModel.self) private var authViewModel
+    @Environment(AppContainer.self) private var container
+    /// Session-scoped: the landing chooser shows once per launch, in front of the
+    /// normal auth flow. Not persisted — every cold launch starts here.
+    @State private var showLanding = true
+    @State private var showDemo = false
 
     var body: some View {
+        Group {
+            if showLanding {
+                LandingView(
+                    onOpenApp: { showLanding = false },
+                    onRunDemo: { showDemo = true }
+                )
+            } else {
+                appFlow
+            }
+        }
+        .animation(.easeInOut(duration: 0.3), value: showLanding)
+        .fullScreenCover(isPresented: $showDemo) {
+            DemoContainerView(container: container, onClose: { showDemo = false })
+        }
+        .onAppear { authViewModel.checkAuthState() }
+    }
+
+    @ViewBuilder
+    private var appFlow: some View {
         Group {
             switch authViewModel.appState {
             case .loading:
@@ -13,13 +37,12 @@ struct RootView: View {
             case .onboarding:
                 OnboardingContainerView()
             case .main:
-                MainTabView()
+                MainTabView(onBackToLanding: { showLanding = true })
             case .loadError:
                 LoadErrorView()
             }
         }
         .animation(.easeInOut(duration: 0.3), value: authViewModel.appState)
-        .onAppear { authViewModel.checkAuthState() }
     }
 }
 

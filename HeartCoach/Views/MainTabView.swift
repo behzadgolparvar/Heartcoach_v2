@@ -1,9 +1,12 @@
 import SwiftUI
 
 struct MainTabView: View {
+    /// Returns to the launch chooser (MAIN PROGRAM / DEMO); nil hides the back control.
+    var onBackToLanding: (() -> Void)? = nil
+
     var body: some View {
         TabView {
-            HomeView()
+            HomeView(onBackToLanding: onBackToLanding)
                 .tabItem { Label("Home", systemImage: "house.fill") }
 
             HistoryView()

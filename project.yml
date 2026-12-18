@@ -162,3 +162,15 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.golkoosh.heartcoachtests
         DEVELOPMENT_TEAM: "Z5F9A35728"
         GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  HeartCoach:
+    build:
+      targets:
+        HeartCoach: all
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - HeartCoachTests
