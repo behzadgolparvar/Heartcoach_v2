@@ -41,7 +41,7 @@ targets:
         CFBundleName: HeartCoach
         CFBundleDisplayName: HeartCoach
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "6"
+        CFBundleVersion: "7"
         UILaunchScreen: {}
         UIUserInterfaceStyle: Dark
         UISupportedInterfaceOrientations:
@@ -50,6 +50,8 @@ targets:
         NSHealthShareUsageDescription: "HeartCoach reads your heart rate to provide personalised coaching during workouts."
         NSHealthUpdateUsageDescription: "HeartCoach needs access to your health data to read your heart rate."
         NSSupportsLiveActivities: false
+        # App uses only standard HTTPS (Firebase) — exempt from export compliance.
+        ITSAppUsesNonExemptEncryption: false
         # Keep speaking coaching cues while the phone is pocketed/backgrounded.
         UIBackgroundModes:
           - audio
@@ -104,7 +106,8 @@ targets:
         CFBundleName: HeartCoachWatch
         CFBundleDisplayName: HeartCoach
         CFBundleShortVersionString: "1.0"
-        CFBundleVersion: "6"
+        CFBundleVersion: "7"
+        ITSAppUsesNonExemptEncryption: false
         WKApplication: true
         UIAppFonts:
           - BarlowCondensed-ExtraBold.ttf
